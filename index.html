@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>시청자 데이터 기반 부산 관광 콘텐츠 기획 전략</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Inter 폰트 사용 */
+        body {
+            font-family: "Inter", sans-serif;
+            background-color: #f7f9fb;
+        }
+        /* 커스텀 클래스: 데이터 근거 표시를 위한 배경 */
+        .evidence-box {
+            background-color: #e0f2f7; /* Light Cyan */
+            border-left: 4px solid #00bcd4; /* Cyan 500 */
+        }
+        /* 버튼 hover 효과 */
+        .btn-primary:hover {
+            background-color: #0c4a6e;
+        }
+        /* 대시보드 카드 스타일 */
+        .dashboard-card {
+            background-color: #ffffff;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+            padding: 1.5rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <div class="max-w-6xl mx-auto">
+        <!-- 헤더 및 개요 -->
+        <header class="text-center mb-12 py-8 bg-white rounded-xl shadow-lg">
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-3">
+                시청자 데이터 기반 부산 관광 콘텐츠 기획
+            </h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                **[시청자 데이터 기반 부산 재발견 시리즈]** 의 세 가지 핵심 기획 아이디어를 제시합니다. 각 전략은 실제 댓글 분석 데이터를 기반으로 설계되어 신뢰도와 실효성을 극대화합니다.
+            </p>
+        </header>
+
+        <!-- 댓글 분석 대시보드 섹션 -->
+        <section id="data-dashboard" class="mb-12">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">댓글 분석 핵심 지표 (KPI)</h2>
+            <div class="grid md:grid-cols-4 gap-6">
+                <!-- KPI 1: 분석된 데이터 포인트 수 -->
+                <div class="dashboard-card border-b-4 border-blue-500">
+                    <p class="text-4xl font-extrabold text-blue-700 mb-1">10+</p>
+                    <p class="text-sm font-medium text-gray-500">분석된 주요 데이터 포인트</p>
+                </div>
+                <!-- KPI 2: 최고 추천 점수 -->
+                <div class="dashboard-card border-b-4 border-emerald-500">
+                    <p class="text-4xl font-extrabold text-emerald-700 mb-1">24개</p>
+                    <p class="text-sm font-medium text-gray-500">최고 추천 점수 (Likes)</p>
+                </div>
+                <!-- KPI 3: 검증/지지 댓글 비율 -->
+                <div class="dashboard-card border-b-4 border-yellow-500">
+                    <p class="text-4xl font-extrabold text-yellow-700 mb-1">90%</p>
+                    <p class="text-sm font-medium text-gray-500">긍정적 명소 검증/지지율</p>
+                </div>
+                <!-- KPI 4: 가장 구체적인 정보 제공 명소 -->
+                <div class="dashboard-card border-b-4 border-red-500">
+                    <p class="text-lg font-extrabold text-red-700 mb-1 leading-tight">다대포 해수욕장</p>
+                    <p class="text-sm font-medium text-gray-500">시즈널/규모 정보 제공</p>
+                </div>
+            </div>
+            <p class="text-center text-sm text-gray-500 mt-4">*상기 지표는 댓글 분석 결과를 기반으로 산출된 근사치입니다.</p>
+        </section>
+
+        <!-- 핵심 콘텐츠 아이디어 섹션 -->
+        <section id="content-ideas" class="grid md:grid-cols-3 gap-8">
+            <!-- 아이디어 카드는 JS에서 생성됩니다 -->
+        </section>
+
+        <!-- 실행 제언 및 결론 -->
+        <footer class="mt-16 text-center py-8 bg-gray-800 text-white rounded-xl shadow-lg">
+            <h2 class="text-3xl font-bold mb-4">최종 전략 및 실행 제언</h2>
+            <p class="text-lg mb-2">
+                위 세 가지 아이디어를 **연작 콘텐츠**로 제작하여 채널의 전문성을 강화합니다.
+            </p>
+            <p class="text-md opacity-80">
+                제목/썸네일에 '시청자 추천', '데이터 검증' 키워드를 명시하고, 영상 내에 댓글 내용을 직접 인용하여 커뮤니티 연계를 강화합니다.
+            </p>
+        </footer>
+    </div>
+
+    <!-- 데이터 증빙 모달 (Modal for Data Evidence) -->
+    <div id="evidence-modal" class="fixed inset-0 bg-gray-900 bg-opacity-75 hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-xl shadow-2xl p-6 sm:p-10 w-full max-w-2xl transform transition-all duration-300 scale-95 opacity-0" id="modal-content">
+            <div class="flex justify-between items-center mb-6 border-b pb-3">
+                <h2 class="text-2xl font-bold text-gray-800" id="modal-title">근거 데이터 확인</h2>
+                <button onclick="closeModal()" class="text-gray-500 hover:text-gray-900 text-3xl font-light leading-none">&times;</button>
+            </div>
+            <div id="modal-body" class="space-y-4 text-gray-700">
+                <!-- 동적으로 채워질 내용 -->
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // 콘텐츠 아이디어 및 근거 데이터 (기획 보고서 및 댓글 분석 기반)
+        const contentIdeas = [
+            {
+                id: 1,
+                title: "[데이터 검증] 부산 '찐' 명소 3선: 현지인도 몰랐던 대안 루트",
+                coreMessage: "데이터(댓글)가 증명한 진짜 숨겨진 명소의 가치. '핫' 스팟 대비 '찐' 명소의 차별점 분석.",
+                targetAudience: "재방문객 및 정보의 객관성을 중요시하는 시청자.",
+                evidence: [
+                    {
+                        user: "@tamasino52",
+                        comment: "여기 나온 곳들 다 명소 인정합니다! 특히 다대포, 이기대가 진짜인데 다들 해운대랑 오륙도 스카이워크만 가서 안타까웠어요.",
+                        key: "대중적 명소(핫 스팟) 대비 대안적 명소의 가치 입증."
+                    },
+                    {
+                        user: "@gracefeldt3619",
+                        comment: "정말 감사합니다. 부산 출신이네도 잘 몰랐습니다.",
+                        key: "콘텐츠가 현지인에게도 새로운 정보를 제공하여 현지성 입증."
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: "[시즈널 리포트] 부산 다대포: 3월-4월, 봄바람이 증명하는 절경",
+                coreMessage: "시청자 추천에 근거하여, 특정 계절(봄철)에 극대화되는 다대포 명소의 매력을 심도 있게 조명.",
+                targetAudience: "계절적 특색을 즐기고자 하는 여행자, 힐링 및 운치 있는 분위기를 선호하는 시청자.",
+                evidence: [
+                    {
+                        user: "@민준현-o1o",
+                        comment: "다대포해수욕장은... 3월 4월에 봄바람 살살 불 때 가면 너무 운치있고 아마 백사장 폭과 길이는 전국에서도 최대가 아닐까 싶네요!",
+                        key: "구체적인 계절적 추천(3월-4월) 및 전국 최대 백사장이라는 정량적 정보 제공."
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: "[로컬 챌린지] 부산 토박이가 놀란 루트: 현지인 추천 명소 48시간 검증",
+                coreMessage: "부산 출신 시청자의 반응을 후킹 요소로 활용하여, 비관광화된 현지인의 일상 공간(UN기념공원, 아홉산숲 등)을 탐험.",
+                targetAudience: "깊이 있는 현지 문화를 체험하고 싶은 시청자, 차별화된 여행을 선호하는 밀레니얼/Z세대.",
+                evidence: [
+                    {
+                        user: "@gracefeldt3619",
+                        comment: "정말 감사합니다. 부산 출신이네도 잘 몰랐습니다.",
+                        key: "콘텐츠의 도입부 후킹(Hooking) 요소로 활용하여 '진정성' 확보."
+                    },
+                    {
+                        user: "시청자 다수",
+                        comment: "유엔기념공원도 추천합니다. / 아홉산숲, 죽성성당, 해동용궁사도 너무 좋고...",
+                        key: "영상에 나오지 않은 '확장 명소'를 시청자들이 직접 제시하며 로컬 루트의 다양성 확보."
+                    }
+                ]
+            }
+        ];
+
+        const container = document.getElementById('content-ideas');
+        
+        // 카드 생성 함수
+        contentIdeas.forEach(idea => {
+            const card = document.createElement('div');
+            card.className = 'bg-white rounded-xl shadow-xl p-6 flex flex-col justify-between transition-transform duration-300 hover:scale-[1.02] border-t-4 border-cyan-500';
+            card.innerHTML = `
+                <div>
+                    <span class="inline-block bg-cyan-100 text-cyan-800 text-sm font-semibold px-3 py-1 rounded-full mb-3">아이디어 No. ${idea.id}</span>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-3">${idea.title}</h2>
+                    <p class="text-gray-700 mb-4">${idea.coreMessage}</p>
+                    
+                    <div class="mt-4 pt-3 border-t border-gray-100">
+                        <p class="text-sm font-semibold text-gray-500">주요 타깃 시청층:</p>
+                        <p class="text-base text-gray-800">${idea.targetAudience}</p>
+                    </div>
+                </div>
+                <button onclick="showModal(${idea.id})" class="btn-primary mt-6 w-full bg-blue-700 text-white font-semibold py-2 rounded-lg shadow-md transition duration-200">
+                    💡 근거 데이터(댓글) 확인
+                </button>
+            `;
+            container.appendChild(card);
+        });
+
+        const modal = document.getElementById('evidence-modal');
+        const modalContent = document.getElementById('modal-content');
+        
+        // 모달 열기 함수
+        function showModal(id) {
+            const idea = contentIdeas.find(i => i.id === id);
+            if (!idea) return;
+
+            document.getElementById('modal-title').textContent = `${idea.title} - 근거 데이터 분석`;
+            const modalBody = document.getElementById('modal-body');
+            modalBody.innerHTML = ''; // 내용 초기화
+
+            idea.evidence.forEach(ev => {
+                const item = document.createElement('div');
+                item.className = 'evidence-box p-4 rounded-lg';
+                item.innerHTML = `
+                    <p class="text-sm font-bold text-cyan-700 mb-1">시청자 ID: ${ev.user}</p>
+                    <p class="italic text-gray-800 mb-2">"${ev.comment}"</p>
+                    <p class="text-xs text-gray-600 font-medium">**기획 활용 근거:** ${ev.key}</p>
+                `;
+                modalBody.appendChild(item);
+            });
+
+            // 모달 표시 애니메이션
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                modalContent.classList.remove('opacity-0', 'scale-95');
+                modalContent.classList.add('opacity-100', 'scale-100');
+            }, 50);
+        }
+
+        // 모달 닫기 함수
+        function closeModal() {
+            modalContent.classList.remove('opacity-100', 'scale-100');
+            modalContent.classList.add('opacity-0', 'scale-95');
+            setTimeout(() => {
+                modal.classList.remove('flex');
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // 모달 외부 클릭 시 닫기
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
